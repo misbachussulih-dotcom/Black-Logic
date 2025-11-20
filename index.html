@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Travel Adventure - Sejarah Indonesia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background Animasi */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        /* Container Utama */
+        .game-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .game-header {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 3px solid #00ff88;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+            animation: glow 3s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(0, 255, 136, 0.5); }
+            to { box-shadow: 0 0 40px rgba(0, 255, 136, 0.8); }
+        }
+
+        .game-title {
+            font-size: 3.5rem;
+            color: #00ff88;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+            margin-bottom: 10px;
+        }
+
+        .game-subtitle {
+            font-size: 1.5rem;
+            color: #4ecdc4;
+            margin-bottom: 20px;
+        }
+
+        /* Halaman Game */
+        .game-page {
+            display: none;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            border: 2px solid #00ff88;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .active {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Halaman Menu Utama */
+        .main-menu {
+            text-align: center;
+        }
+
+        .character-selection {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .character-card {
+            background: rgba(0, 50, 32, 0.5);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #00ff88;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 200px;
+        }
+
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 255, 136, 0.4);
+        }
+
+        .character-card.selected {
+            background: rgba(0, 255, 136, 0.2);
+            border-color: #ffd700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+        }
+
+        .character-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        /* Time Machine */
+        .time-machine {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border: 2px solid #4ecdc4;
+        }
+
+        .era-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .era-card {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #fdbb2d;
+        }
+
+        .era-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(253, 187, 45, 0.4);
+        }
+
+        .era-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        /* Mission Map */
+        .mission-map {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1526772662000-3f88f10405ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80') no-repeat center;
+            background-size: cover;
+            height: 500px;
+            border-radius: 15px;
+            position: relative;
+            margin: 30px 0;
+            border: 3px solid #ff6b6b;
+        }
+
+        .mission-location {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #ffd700, #ff6b00);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+            border: 3px solid white;
+            box-shadow: 0 0 15px rgba(255, 107, 0, 0.8);
+            font-size: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .mission-location:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 25px rgba(255, 215, 0, 1);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .location-1 { top: 30%; left: 25%; }
+        .location-2 { top: 45%; left: 50%; }
+        .location-3 { top: 60%; left: 70%; }
+
+        /* Battle System */
+        .battle-arena {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            border: 2px solid #ff6b6b;
+        }
+
+        .player, .enemy {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .health-bar {
+            width: 200px;
+            height: 20px;
+            background: #333;
+            border-radius: 10px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .health-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .player .health-fill { background: linear-gradient(to right, #00b894, #00ff88); }
+        .enemy .health-fill { background: linear-gradient(to right, #ff6b6b, #ff0000); }
+
+        /* Stat Display - Improved Design */
+        .game-stats {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 2px solid #4ecdc4;
+            box-shadow: 0 0 15px rgba(78, 205, 196, 0.3);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(0, 50, 32, 0.6), rgba(0, 100, 64, 0.3));
+            min-width: 140px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(78, 205, 196, 0.4);
+            background: linear-gradient(135deg, rgba(0, 70, 42, 0.7), rgba(0, 120, 74, 0.4));
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #4ecdc4;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(78, 205, 196, 0.5);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00ff88;
+            text-shadow: 0 0 12px rgba(0, 255, 136, 0.7);
+        }
+
+        /* Lives Display */
+        .lives-display {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .life-heart {
+            font-size: 2rem;
+            color: #ff6b6b;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 12px rgba(255, 107, 107, 0.7);
+            filter: drop-shadow(0 0 5px rgba(255, 107, 107, 0.5));
+        }
+
+        .life-heart.lost {
+            color: #444;
+            transform: scale(0.8);
+            text-shadow: none;
+            filter: none;
+        }
+
+        /* Quiz Container - Improved without Image */
+        .quiz-container {
+            background: rgba(0, 50, 32, 0.3);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 2px solid #00ff88;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 10px;
+            border-left: 4px solid #ffd700;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .option {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid #00ff88;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .option:hover {
+            background: rgba(0, 255, 136, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.3);
+        }
+
+        .option.selected {
+            background: rgba(0, 255, 136, 0.3);
+            border-color: #ffd700;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            transform: scale(1.05);
+        }
+
+        .option.correct {
+            background: rgba(0, 255, 136, 0.4);
+            border-color: #00ff88;
+            animation: correctPulse 0.5s;
+        }
+
+        .option.incorrect {
+            background: rgba(255, 107, 107, 0.4);
+            border-color: #ff6b6b;
+            animation: incorrectShake 0.5s;
+        }
+
+        @keyframes correctPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes incorrectShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* Timer */
+        .timer-container {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: linear-gradient(to right, #ff6b6b, #ff0000);
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(255, 107, 107, 0.5);
+        }
+
+        .timer {
+            font-size: 2.2rem;
+            margin-top: 5px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .progress-bar {
+            height: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid #00ff88;
+            margin: 10px 0;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, #00b894, #00ff88);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        /* Power-ups */
+        .powerups-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .powerup {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #ffd700;
+            min-width: 120px;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .powerup:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .powerup.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 15px 30px;
+            background: linear-gradient(to right, #00b894, #00ff88);
+            color: #003320;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 10px;
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 255, 136, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-danger {
+            background: linear-gradient(to right, #ff6b6b, #ff0000);
+        }
+
+        .btn-warning {
+            background: linear-gradient(to right, #ffd166, #ff9e00);
+        }
+
+        /* Feedback */
+        .feedback {
+            text-align: center;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            animation: fadeIn 0.5s;
+        }
+
+        .feedback.correct {
+            background: rgba(0, 255, 136, 0.2);
+            color: #00ff88;
+            border: 2px solid #00ff88;
+        }
+
+        .feedback.incorrect {
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+            border: 2px solid #ff6b6b;
+        }
+
+        /* Results & Correction */
+        .results-container {
+            text-align: center;
+        }
+
+        .score-display {
+            font-size: 4rem;
+            color: #00ff88;
+            margin: 20px 0;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+        }
+
+        .grade-display {
+            font-size: 2rem;
+            color: #ffd700;
+            margin: 15px 0;
+        }
+
+        .correction-container {
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .correction-item {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border-left: 5px solid;
+        }
+
+        .correction-item.correct {
+            border-left-color: #00ff88;
+            background: rgba(0, 255, 136, 0.1);
+        }
+
+        .correction-item.incorrect {
+            border-left-color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.1);
+        }
+
+        .question-number {
+            font-weight: bold;
+            color: #4ecdc4;
+        }
+
+        /* Victory Animation */
+        .victory-animation {
+            text-align: center;
+            margin: 30px 0;
+            animation: celebrate 2s infinite;
+        }
+
+        @keyframes celebrate {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .victory-text {
+            font-size: 3rem;
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+            margin-bottom: 20px;
+        }
+
+        /* Enemy Death Animation */
+        .enemy-defeated {
+            animation: enemyDeath 1s forwards;
+        }
+
+        @keyframes enemyDeath {
+            0% { transform: scale(1) rotate(0deg); opacity: 1; }
+            50% { transform: scale(1.5) rotate(180deg); opacity: 0.7; }
+            100% { transform: scale(0) rotate(360deg); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .game-title { font-size: 2.5rem; }
+            .options-grid { grid-template-columns: 1fr; }
+            .era-selector { grid-template-columns: 1fr; }
+            .battle-arena { flex-direction: column; gap: 20px; }
+            .character-selection { flex-direction: column; align-items: center; }
+            .mission-location { width: 60px; height: 60px; font-size: 1.5rem; }
+            .game-stats { flex-wrap: wrap; }
+            .stat-item { min-width: 45%; margin-bottom: 10px; }
+            .question-text { font-size: 1.3rem; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Stars -->
+    <div class="stars" id="stars"></div>
+
+    <div class="game-container">
+        <!-- Header -->
+        <div class="game-header">
+            <h1 class="game-title">TIME TRAVEL ADVENTURE</h1>
+            <p class="game-subtitle">Petualangan Sejarah Indonesia</p>
+        </div>
+
+        <!-- Halaman Menu Utama -->
+        <div id="main-menu" class="game-page active">
+            <div class="main-menu">
+                <h2>Pilih Karakter Petualang</h2>
+                <div class="character-selection">
+                    <div class="character-card" data-character="historian">
+                        <div class="character-icon">👨‍🏫</div>
+                        <h3>Ahli Sejarah</h3>
+                        <p>+25% Poin Bonus</p>
+                        <p>Waktu tambahan 5 detik</p>
+                    </div>
+                    <div class="character-card" data-character="explorer">
+                        <div class="character-icon">🧭</div>
+                        <h3>Penjelajah Waktu</h3>
+                        <p>Dapat melewati 2 soal</p>
+                        <p>Petunjuk ekstra</p>
+                    </div>
+                    <div class="character-card" data-character="student">
+                        <div class="character-icon">🎓</div>
+                        <h3>Pelajar</h3>
+                        <p>50% lebih banyak nyawa</p>
+                        <p>Kesempatan kedua</p>
+                    </div>
+                </div>
+
+                <div class="time-machine">
+                    <h2>Mesin Waktu</h2>
+                    <p>Pilih era yang ingin Anda jelajahi:</p>
+                    <div class="era-selector">
+                        <div class="era-card" data-era="kerajaan">
+                            <div class="era-icon">🏰</div>
+                            <h3>Zaman Kerajaan</h3>
+                            <p>Majapahit, Sriwijaya, dll</p>
+                        </div>
+                        <div class="era-card" data-era="penjajahan">
+                            <div class="era-icon">⚔️</div>
+                            <h3>Masa Penjajahan</h3>
+                            <p>VOC, Perlawanan Rakyat</p>
+                        </div>
+                        <div class="era-card" data-era="revolusi">
+                            <div class="era-icon">🎖️</div>
+                            <h3>Era Revolusi</h3>
+                            <p>Proklamasi, Perang Kemerdekaan</p>
+                        </div>
+                        <div class="era-card" data-era="modern">
+                            <div class="era-icon">🏙️</div>
+                            <h3>Indonesia Modern</h3>
+                            <p>Reformasi, Kemajuan Bangsa</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn" id="start-adventure">Mulai Petualangan</button>
+            </div>
+        </div>
+
+        <!-- Halaman Mission Map -->
+        <div id="mission-map" class="game-page">
+            <h2>Peta Petualangan Sejarah</h2>
+            <div class="mission-map">
+                <div class="mission-location location-1" data-location="borobudur">
+                    <i class="fas fa-temple-buddhist"></i>
+                </div>
+                <div class="mission-location location-2" data-location="proklamasi">
+                    <i class="fas fa-monument"></i>
+                </div>
+                <div class="mission-location location-3" data-location="sumpah-pemuda">
+                    <i class="fas fa-users"></i>
+                </div>
+            </div>
+            
+            <div class="game-stats">
+                <div class="stat-item">
+                    <div class="stat-label">Era</div>
+                    <div class="stat-value" id="current-era">-</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Skor</div>
+                    <div class="stat-value" id="current-score">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Nyawa</div>
+                    <div class="lives-display" id="lives-display">
+                        <span class="life-heart">❤️</span>
+                        <span class="life-heart">❤️</span>
+                        <span class="life-heart">❤️</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Level</div>
+                    <div class="stat-value" id="current-level">1</div>
+                </div>
+            </div>
+
+            <button class="btn" id="back-to-menu">Kembali ke Menu</button>
+        </div>
+
+        <!-- Halaman Battle Quiz -->
+        <div id="battle-quiz" class="game-page">
+            <h2>Duel Sejarah</h2>
+            
+            <div class="progress-container">
+                <div>Progress: <span id="current-question">1</span>/10</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 10%"></div>
+                </div>
+            </div>
+            
+            <div class="timer-container">
+                <div>WAKTU TERSISA:</div>
+                <div class="timer" id="timer">30</div>
+            </div>
+            
+            <div class="battle-arena">
+                <div class="player">
+                    <h3>Petualang</h3>
+                    <div class="character-icon" id="player-icon">👨‍🏫</div>
+                    <div class="health-bar">
+                        <div class="health-fill" id="player-health" style="width: 100%"></div>
+                    </div>
+                    <div class="lives-display" id="battle-lives">
+                        <span class="life-heart">❤️</span>
+                        <span class="life-heart">❤️</span>
+                        <span class="life-heart">❤️</span>
+                    </div>
+                    <div id="player-score">Skor: 0</div>
+                </div>
+
+                <div class="vs" style="font-size: 2rem; font-weight: bold; color: #ffd700;">VS</div>
+
+                <div class="enemy">
+                    <h3 id="enemy-name">Penjajah Belanda</h3>
+                    <div class="character-icon" id="enemy-icon">👹</div>
+                    <div class="health-bar">
+                        <div class="health-fill" id="enemy-health" style="width: 100%"></div>
+                    </div>
+                    <div id="enemy-type">Kesulitan: Sedang</div>
+                </div>
+            </div>
+
+            <div class="quiz-container">
+                <div class="question-text" id="battle-question">
+                    Memuat pertanyaan...
+                </div>
+                
+                <div class="options-grid" id="options-container">
+                    <!-- Opsi akan diisi oleh JavaScript -->
+                </div>
+
+                <div class="feedback" id="feedback" style="display: none;"></div>
+            </div>
+
+            <div class="powerups-container">
+                <div class="powerup" id="powerup-time">
+                    <div class="powerup-icon">⏱️</div>
+                    <div>Beku Waktu</div>
+                    <small>Sisa: <span id="time-count">3</span></small>
+                </div>
+                <div class="powerup" id="powerup-double">
+                    <div class="powerup-icon">2️⃣</div>
+                    <div>Poin Ganda</div>
+                    <small>Sisa: <span id="double-count">2</span></small>
+                </div>
+                <div class="powerup" id="powerup-skip">
+                    <div class="powerup-icon">➡️</div>
+                    <div>Lompat Soal</div>
+                    <small>Sisa: <span id="skip-count">1</span></small>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn" id="submit-answer">Submit Jawaban</button>
+                <button class="btn btn-warning" id="use-hint">Gunakan Petunjuk</button>
+                <button class="btn btn-danger" id="flee-battle">Kabur</button>
+            </div>
+        </div>
+
+        <!-- Halaman Results -->
+        <div id="results" class="game-page">
+            <div class="results-container">
+                <h2>Hasil Petualangan</h2>
+                
+                <div id="victory-message" class="victory-animation" style="display: none;">
+                    <div class="victory-text">VICTORY! 🏆</div>
+                    <p>Musuh berhasil dikalahkan!</p>
+                </div>
+                
+                <div class="score-display" id="final-score">0</div>
+                <div class="grade-display" id="final-grade">NILAI: -</div>
+                
+                <div class="game-stats">
+                    <div class="stat-item">
+                        <div class="stat-label">Jawaban Benar</div>
+                        <div class="stat-value" id="correct-answers">0/10</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Skor Total</div>
+                        <div class="stat-value" id="total-score">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Waktu</div>
+                        <div class="stat-value" id="time-taken">00:00</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Ranking</div>
+                        <div class="stat-value" id="player-rank">-</div>
+                    </div>
+                </div>
+
+                <div class="correction-container">
+                    <h3>Koreksi Jawaban:</h3>
+                    <div id="answers-correction">
+                        <!-- Koreksi jawaban akan diisi oleh JavaScript -->
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin: 30px 0;">
+                    <button class="btn" id="play-again">Main Lagi</button>
+                    <button class="btn" id="back-to-main">Menu Utama</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Inisialisasi Game
+        const gameState = {
+            character: null,
+            era: null,
+            score: 0,
+            lives: 3,
+            level: 1,
+            currentLocation: null,
+            currentQuestion: null,
+            selectedAnswer: null,
+            powerups: {
+                timeFreeze: 3,
+                doublePoints: 2,
+                skipQuestion: 1
+            },
+            timer: null,
+            timeLeft: 30,
+            questionsAnswered: 0,
+            correctAnswers: 0,
+            playerAnswers: [],
+            startTime: null,
+            enemyHealth: 100
+        };
+
+        // Data Game dengan 10 Soal per Era
+        const gameData = {
+            characters: {
+                historian: { name: "Ahli Sejarah", bonus: 1.25, timeBonus: 5 },
+                explorer: { name: "Penjelajah", skips: 2, hints: 3 },
+                student: { name: "Pelajar", extraLives: 2, secondChance: true }
+            },
+            
+            eras: {
+                kerajaan: {
+                    name: "Zaman Kerajaan",
+                    enemies: ["Penjajah Portugis", "Pasukan Mongol", "Pemberontak Lokal"],
+                    locations: ["borobudur", "prambanan", "majapahit"]
+                },
+                penjajahan: {
+                    name: "Masa Penjajahan", 
+                    enemies: ["Tentara VOC", "Pasukan Belanda", "Kolonialis"],
+                    locations: ["batavia", "surabaya", "aceh"]
+                },
+                revolusi: {
+                    name: "Era Revolusi",
+                    enemies: ["Penjajah Belanda", "Tentara Sekutu", "Kolaborator"],
+                    locations: ["proklamasi", "bandung", "surabaya"]
+                },
+                modern: {
+                    name: "Indonesia Modern",
+                    enemies: ["Penjajah Ekonomi", "Koruptor", "Penghianat"],
+                    locations: ["jakarta", "reformasi", "development"]
+                }
+            },
+
+            questions: {
+                kerajaan: [
+                    {
+                        question: "Kerajaan Hindu-Buddha terbesar di Indonesia adalah...",
+                        options: ["Majapahit", "Sriwijaya", "Kutai", "Tarumanegara"],
+                        correct: 0,
+                        explanation: "Kerajaan Majapahit adalah kerajaan Hindu-Buddha terbesar yang menguasai sebagian besar Nusantara."
+                    },
+                    {
+                        question: "Raja yang terkenal dari Kerajaan Majapahit adalah...",
+                        options: ["Hayam Wuruk", "Raden Wijaya", "Kertanegara", "Airlangga"],
+                        correct: 0,
+                        explanation: "Hayam Wuruk adalah raja Majapahit yang memerintah pada masa kejayaan kerajaan tersebut."
+                    },
+                    {
+                        question: "Candi Buddha terbesar di dunia berada di...",
+                        options: ["Borobudur", "Prambanan", "Mendut", "Sewu"],
+                        correct: 0,
+                        explanation: "Candi Borobudur di Magelang adalah candi Buddha terbesar di dunia."
+                    },
+                    {
+                        question: "Kerajaan Sriwijaya dikenal sebagai kerajaan...",
+                        options: ["Maritim", "Agraris", "Pedagang", "Peternak"],
+                        correct: 0,
+                        explanation: "Sriwijaya adalah kerajaan maritim yang menguasai perdagangan di Selat Malaka."
+                    },
+                    {
+                        question: "Kitab Negarakertagama ditulis pada masa kerajaan...",
+                        options: ["Majapahit", "Sriwijaya", "Kediri", "Singasari"],
+                        correct: 0,
+                        explanation: "Kitab Negarakertagama ditulis oleh Mpu Prapanca pada masa Kerajaan Majapahit."
+                    },
+                    {
+                        question: "Raja pertama Kerajaan Majapahit adalah...",
+                        options: ["Raden Wijaya", "Hayam Wuruk", "Tribhuwana", "Gajah Mada"],
+                        correct: 0,
+                        explanation: "Raden Wijaya adalah pendiri dan raja pertama Kerajaan Majapahit."
+                    },
+                    {
+                        question: "Sumpah Palapa diucapkan oleh...",
+                        options: ["Gajah Mada", "Hayam Wuruk", "Raden Wijaya", "Airlangga"],
+                        correct: 0,
+                        explanation: "Gajah Mada mengucapkan Sumpah Palapa untuk menyatukan Nusantara."
+                    },
+                    {
+                        question: "Kerajaan Hindu pertama di Indonesia adalah...",
+                        options: ["Kutai", "Tarumanegara", "Sriwijaya", "Majapahit"],
+                        correct: 0,
+                        explanation: "Kerajaan Kutai di Kalimantan Timur adalah kerajaan Hindu pertama di Indonesia."
+                    },
+                    {
+                        question: "Candi Prambanan adalah candi...",
+                        options: ["Hindu", "Buddha", "Jawa", "Kuno"],
+                        correct: 0,
+                        explanation: "Candi Prambanan adalah kompleks candi Hindu terbesar di Indonesia."
+                    },
+                    {
+                        question: "Kerajaan yang dikenal dengan prasasti Kedukan Bukit adalah...",
+                        options: ["Sriwijaya", "Majapahit", "Tarumanegara", "Kutai"],
+                        correct: 0,
+                        explanation: "Prasasti Kedukan Bukit adalah prasasti peninggalan Kerajaan Sriwijaya."
+                    }
+                ],
+                penjajahan: [
+                    {
+                        question: "Perlawanan rakyat Maluku dipimpin oleh...",
+                        options: ["Pattimura", "Diponegoro", "Imam Bonjol", "Teuku Umar"],
+                        correct: 0,
+                        explanation: "Thomas Matulessy atau Kapitan Pattimura memimpin perlawanan rakyat Maluku melawan Belanda."
+                    },
+                    {
+                        question: "VOC adalah perusahaan dagang dari...",
+                        options: ["Belanda", "Inggris", "Portugis", "Spanyol"],
+                        correct: 0,
+                        explanation: "VOC (Vereenigde Oostindische Compagnie) adalah perusahaan dagang Belanda yang memonopoli perdagangan di Asia."
+                    },
+                    {
+                        question: "Perang Diponegoro terjadi pada tahun...",
+                        options: ["1825-1830", "1810-1815", "1835-1840", "1845-1850"],
+                        correct: 0,
+                        explanation: "Perang Diponegoro berlangsung dari tahun 1825 hingga 1830 melawan pemerintah kolonial Belanda."
+                    },
+                    {
+                        question: "Perlawanan rakyat Aceh dipimpin oleh...",
+                        options: ["Teuku Umar", "Pattimura", "Diponegoro", "Imam Bonjol"],
+                        correct: 0,
+                        explanation: "Teuku Umar adalah pahlawan nasional yang memimpin perlawanan rakyat Aceh melawan Belanda."
+                    },
+                    {
+                        question: "Sistem tanam paksa disebut juga...",
+                        options: ["Cultuurstelsel", "Rod", "Pajak", "Kerja"],
+                        correct: 0,
+                        explanation: "Cultuurstelsel adalah sistem tanam paksa yang diterapkan pemerintah Hindia Belanda."
+                    },
+                    {
+                        question: "Perlawanan Pangeran Diponegoro disebut juga...",
+                        options: ["Perang Jawa", "Perang Padri", "Perang Aceh", "Perang Bali"],
+                        correct: 0,
+                        explanation: "Perang Diponegoro juga dikenal sebagai Perang Jawa karena terjadi di Pulau Jawa."
+                    },
+                    {
+                        question: "Tokoh yang menentang sistem tanam paksa adalah...",
+                        options: ["Eduard Douwes Dekker", "Van den Bosch", "Daendels", "Raffles"],
+                        correct: 0,
+                        explanation: "Eduard Douwes Dekker (Multatuli) menentang sistem tanam paksa melalui bukunya Max Havelaar."
+                    },
+                    {
+                        question: "Perlawanan rakyat Minangkabau dipimpin oleh...",
+                        options: ["Imam Bonjol", "Teuku Umar", "Pattimura", "Diponegoro"],
+                        correct: 0,
+                        explanation: "Tuanku Imam Bonjol memimpin perlawanan rakyat Minangkabau dalam Perang Padri."
+                    },
+                    {
+                        question: "Gubernur Jenderal yang menerapkan sistem tanam paksa adalah...",
+                        options: ["Van den Bosch", "Daendels", "Raffles", "Coen"],
+                        correct: 0,
+                        explanation: "Johannes van den Bosch adalah gubernur jenderal yang menerapkan sistem tanam paksa."
+                    },
+                    {
+                        question: "Perlawanan rakyat Bali dikenal dengan...",
+                        options: ["Perang Puputan", "Perang Jawa", "Perang Padri", "Perang Aceh"],
+                        correct: 0,
+                        explanation: "Perang Puputan adalah perlawanan rakyat Bali melawan Belanda yang berakhir dengan bunuh diri massal."
+                    }
+                ],
+                revolusi: [
+                    {
+                        question: "Teks Proklamasi dibacakan pada tanggal...",
+                        options: ["17 Agustus 1945", "18 Agustus 1945", "1 Juni 1945", "10 November 1945"],
+                        correct: 0,
+                        explanation: "Teks Proklamasi kemerdekaan Indonesia dibacakan oleh Soekarno pada 17 Agustus 1945."
+                    },
+                    {
+                        question: "Tokoh yang mengetik naskah proklamasi adalah...",
+                        options: ["Sayuti Melik", "BM Diah", "Soekarni", "Latief Hendraningrat"],
+                        correct: 0,
+                        explanation: "Sayuti Melik adalah tokoh yang mengetik naskah proklamasi kemerdekaan Indonesia."
+                    },
+                    {
+                        question: "Pertempuran 10 November 1945 terjadi di...",
+                        options: ["Surabaya", "Jakarta", "Bandung", "Yogyakarta"],
+                        correct: 0,
+                        explanation: "Pertempuran 10 November 1945 terjadi di Surabaya dan diperingati sebagai Hari Pahlawan."
+                    },
+                    {
+                        question: "Peristiwa Rengasdengklok terjadi karena...",
+                        options: ["Perbedaan pendapat golongan muda dan tua", "Serangan Jepang", "Kekalahan sekutu", "Kematian Soekarno"],
+                        correct: 0,
+                        explanation: "Peristiwa Rengasdengklok terjadi karena perbedaan pendapat antara golongan muda dan tua tentang waktu proklamasi."
+                    },
+                    {
+                        question: "Tokoh yang membacakan teks proklamasi adalah...",
+                        options: ["Soekarno", "Mohammad Hatta", "Sayuti Melik", "Achmad Soebardjo"],
+                        correct: 0,
+                        explanation: "Ir. Soekarno membacakan teks proklamasi kemerdekaan Indonesia."
+                    },
+                    {
+                        question: "BPUPKI dibentuk pada tanggal...",
+                        options: ["1 Maret 1945", "29 April 1945", "28 Mei 1945", "22 Juni 1945"],
+                        correct: 0,
+                        explanation: "BPUPKI (Badan Penyelidik Usaha-usaha Persiapan Kemerdekaan Indonesia) dibentuk pada 1 Maret 1945."
+                    },
+                    {
+                        question: "Panitia Sembilan berhasil merumuskan...",
+                        options: ["Piagam Jakarta", "Pancasila", "UUD 1945", "Teks Proklamasi"],
+                        correct: 0,
+                        explanation: "Panitia Sembilan berhasil merumuskan Piagam Jakarta pada 22 Juni 1945."
+                    },
+                    {
+                        question: "Pertempuran Ambarawa dipimpin oleh...",
+                        options: ["Jenderal Soedirman", "Bung Tomo", "Soekarno", "Mohammad Hatta"],
+                        correct: 0,
+                        explanation: "Jenderal Soedirman memimpin pertempuran Ambarawa melawan tentara Sekutu."
+                    },
+                    {
+                        question: "Perjanjian Linggarjati terjadi pada tahun...",
+                        options: ["1946", "1947", "1948", "1949"],
+                        correct: 0,
+                        explanation: "Perjanjian Linggarjati terjadi pada tahun 1946 antara Indonesia dan Belanda."
+                    },
+                    {
+                        question: "Ibu kota Indonesia dipindahkan ke Yogyakarta pada tahun...",
+                        options: ["1946", "1945", "1947", "1948"],
+                        correct: 0,
+                        explanation: "Ibu kota Indonesia dipindahkan ke Yogyakarta pada 4 Januari 1946 karena situasi Jakarta yang tidak aman."
+                    }
+                ],
+                modern: [
+                    {
+                        question: "Presiden Indonesia pertama adalah...",
+                        options: ["Soekarno", "Soeharto", "B.J. Habibie", "Megawati"],
+                        correct: 0,
+                        explanation: "Ir. Soekarno adalah presiden pertama Republik Indonesia yang menjabat dari 1945 hingga 1967."
+                    },
+                    {
+                        question: "Reformasi di Indonesia dimulai pada tahun...",
+                        options: ["1998", "1997", "1999", "2000"],
+                        correct: 0,
+                        explanation: "Gerakan reformasi di Indonesia mencapai puncaknya pada tahun 1998 dengan lengsernya Presiden Soeharto."
+                    },
+                    {
+                        question: "Ibu kota Indonesia akan pindah ke...",
+                        options: ["Nusantara", "Kalimantan", "Ibu Kota Baru", "Penajam"],
+                        correct: 0,
+                        explanation: "Ibu kota Indonesia akan pindah ke Nusantara yang terletak di Kalimantan Timur."
+                    },
+                    {
+                        question: "Presiden Indonesia periode 2004-2014 adalah...",
+                        options: ["Susilo Bambang Yudhoyono", "Megawati Soekarnoputri", "Joko Widodo", "B.J. Habibie"],
+                        correct: 0,
+                        explanation: "Susilo Bambang Yudhoyono menjabat sebagai presiden Indonesia dari 2004 hingga 2014."
+                    },
+                    {
+                        question: "Gerakan 30 September 1965 dikenal dengan singkatan...",
+                        options: ["G30S/PKI", "Gestapu", "Gerakan September", "PKI Movement"],
+                        correct: 0,
+                        explanation: "Gerakan 30 September 1965 dikenal dengan singkatan G30S/PKI."
+                    },
+                    {
+                        question: "Presiden Indonesia yang menjabat paling lama adalah...",
+                        options: ["Soeharto", "Soekarno", "SBY", "Jokowi"],
+                        correct: 0,
+                        explanation: "Soeharto menjabat sebagai presiden Indonesia selama 32 tahun dari 1967 hingga 1998."
+                    },
+                    {
+                        question: "Krisis moneter yang memicu reformasi terjadi pada tahun...",
+                        options: ["1997", "1998", "1996", "1999"],
+                        correct: 0,
+                        explanation: "Krisis moneter Asia yang berdampak pada Indonesia terjadi pada tahun 1997."
+                    },
+                    {
+                        question: "Pemilu pertama di Indonesia dilaksanakan pada tahun...",
+                        options: ["1955", "1945", "1950", "1960"],
+                        correct: 0,
+                        explanation: "Pemilu pertama di Indonesia dilaksanakan pada tahun 1955 untuk memilih anggota DPR dan Konstituante."
+                    },
+                    {
+                        question: "Tokoh yang dikenal sebagai Bapak Reformasi adalah...",
+                        options: ["BJ Habibie", "Soeharto", "Soekarno", "Megawati"],
+                        correct: 0,
+                        explanation: "BJ Habibie dikenal sebagai Bapak Reformasi karena memimpin transisi demokrasi pasca Orde Baru."
+                    },
+                    {
+                        question: "Indonesia menjadi anggota PBB pada tahun...",
+                        options: ["1950", "1945", "1955", "1960"],
+                        correct: 0,
+                        explanation: "Indonesia menjadi anggota PBB ke-60 pada tanggal 28 September 1950."
+                    }
+                ]
+            }
+        };
+
+        // Inisialisasi Stars Background
+        function initStars() {
+            const stars = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                stars.appendChild(star);
+            }
+        }
+
+        // Navigation Functions
+        function showPage(pageId) {
+            document.querySelectorAll('.game-page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // Update Lives Display
+        function updateLivesDisplay() {
+            const hearts = document.querySelectorAll('.life-heart');
+            hearts.forEach((heart, index) => {
+                if (index < gameState.lives) {
+                    heart.classList.remove('lost');
+                } else {
+                    heart.classList.add('lost');
+                }
+            });
+        }
+
+        // Sistem Pemilihan Jawaban
+        function setupAnswerSelection() {
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Hapus seleksi sebelumnya
+                    options.forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Tambah seleksi baru
+                    this.classList.add('selected');
+                    gameState.selectedAnswer = this.dataset.option;
+                    
+                    console.log('Jawaban dipilih:', gameState.selectedAnswer);
+                });
+            });
+        }
+
+        // Load Pertanyaan
+        function loadQuestion() {
+            const eraQuestions = gameData.questions[gameState.era];
+            
+            // Pilih soal yang belum pernah ditampilkan
+            let availableQuestions = eraQuestions.filter((_, index) => 
+                !gameState.playerAnswers.some(answer => answer.questionIndex === index)
+            );
+            
+            if (availableQuestions.length === 0) {
+                // Jika semua soal sudah ditampilkan, reset
+                gameState.playerAnswers = [];
+                availableQuestions = eraQuestions;
+            }
+            
+            const randomIndex = Math.floor(Math.random() * availableQuestions.length);
+            gameState.currentQuestion = availableQuestions[randomIndex];
+            gameState.currentQuestionIndex = eraQuestions.indexOf(gameState.currentQuestion);
+            
+            document.getElementById('battle-question').textContent = gameState.currentQuestion.question;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            gameState.currentQuestion.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.textContent = `${String.fromCharCode(65 + index)}. ${option}`;
+                optionElement.dataset.option = String.fromCharCode(65 + index);
+                optionElement.dataset.index = index;
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Update progress
+            document.getElementById('current-question').textContent = gameState.questionsAnswered + 1;
+            document.getElementById('progress-fill').style.width = `${((gameState.questionsAnswered + 1) / 10) * 100}%`;
+            
+            // Sembunyikan feedback
+            document.getElementById('feedback').style.display = 'none';
+            
+            // Reset seleksi jawaban
+            gameState.selectedAnswer = null;
+            
+            // Setup event listeners untuk opsi baru
+            setupAnswerSelection();
+            
+            // Mulai timer
+            startTimer();
+        }
+
+        // Timer System
+        function startTimer() {
+            gameState.timeLeft = 30;
+            document.getElementById('timer').textContent = gameState.timeLeft;
+            
+            if (gameState.timer) {
+                clearInterval(gameState.timer);
+            }
+            
+            gameState.timer = setInterval(() => {
+                gameState.timeLeft--;
+                document.getElementById('timer').textContent = gameState.timeLeft;
+                
+                if (gameState.timeLeft <= 0) {
+                    clearInterval(gameState.timer);
+                    handleTimeOut();
+                }
+            }, 1000);
+        }
+
+        function handleTimeOut() {
+            const correctAnswer = String.fromCharCode(65 + gameState.currentQuestion.correct);
+            showFeedback('Waktu habis! Jawaban benar: ' + correctAnswer + '. ' + 
+                gameState.currentQuestion.explanation, 'incorrect');
+            
+            // Simpan jawaban (tidak dijawab)
+            gameState.playerAnswers.push({
+                questionIndex: gameState.currentQuestionIndex,
+                playerAnswer: null,
+                correctAnswer: gameState.currentQuestion.correct,
+                isCorrect: false
+            });
+            
+            gameState.lives--;
+            gameState.questionsAnswered++;
+            updateGameStats();
+            
+            setTimeout(() => {
+                if (gameState.lives > 0 && gameState.questionsAnswered < 10) {
+                    loadQuestion();
+                } else {
+                    endBattle();
+                }
+            }, 3000);
+        }
+
+        // Tampilkan Feedback
+        function showFeedback(message, type) {
+            const feedback = document.getElementById('feedback');
+            feedback.textContent = message;
+            feedback.className = `feedback ${type}`;
+            feedback.style.display = 'block';
+        }
+
+        // Update Game Stats
+        function updateGameStats() {
+            const currentScoreElement = document.getElementById('current-score');
+            const currentLivesElement = document.getElementById('current-lives');
+            const playerScoreElement = document.getElementById('player-score');
+            const playerHealthElement = document.getElementById('player-health');
+            
+            if (currentScoreElement) currentScoreElement.textContent = gameState.score;
+            if (currentLivesElement) currentLivesElement.textContent = gameState.lives;
+            if (playerScoreElement) playerScoreElement.textContent = `Skor: ${gameState.score}`;
+            if (playerHealthElement) playerHealthElement.style.width = `${(gameState.lives / 3) * 100}%`;
+            
+            updateLivesDisplay();
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            initStars();
+            
+            // Character Selection
+            document.querySelectorAll('.character-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    document.querySelectorAll('.character-card').forEach(c => {
+                        c.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+                    gameState.character = this.dataset.character;
+                });
+            });
+
+            // Era Selection
+            document.querySelectorAll('.era-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    gameState.era = this.dataset.era;
+                    const currentEraElement = document.getElementById('current-era');
+                    if (currentEraElement) {
+                        currentEraElement.textContent = gameData.eras[gameState.era].name;
+                    }
+                });
+            });
+
+            // Start Adventure
+            document.getElementById('start-adventure').addEventListener('click', function() {
+                if (!gameState.character || !gameState.era) {
+                    alert('Pilih karakter dan era terlebih dahulu!');
+                    return;
+                }
+                showPage('mission-map');
+            });
+
+            // Mission Locations
+            document.querySelectorAll('.mission-location').forEach(location => {
+                location.addEventListener('click', function() {
+                    gameState.currentLocation = this.dataset.location;
+                    startBattle();
+                });
+            });
+
+            // Back to Menu
+            document.getElementById('back-to-menu').addEventListener('click', function() {
+                showPage('main-menu');
+            });
+
+            // Battle Functions
+            document.getElementById('submit-answer').addEventListener('click', submitAnswer);
+            document.getElementById('use-hint').addEventListener('click', useHint);
+            document.getElementById('flee-battle').addEventListener('click', fleeBattle);
+
+            // Powerups
+            document.querySelectorAll('.powerup').forEach(powerup => {
+                powerup.addEventListener('click', function() {
+                    if (!this.classList.contains('disabled')) {
+                        usePowerup(this.id);
+                    }
+                });
+            });
+
+            // Results Navigation
+            document.getElementById('play-again').addEventListener('click', function() {
+                resetGame();
+                showPage('mission-map');
+            });
+
+            document.getElementById('back-to-main').addEventListener('click', function() {
+                resetGame();
+                showPage('main-menu');
+            });
+        });
+
+        // Submit Answer
+        function submitAnswer() {
+            if (!gameState.selectedAnswer) {
+                alert('Pilih jawaban terlebih dahulu!');
+                return;
+            }
+            
+            clearInterval(gameState.timer);
+            
+            const selectedIndex = gameState.selectedAnswer.charCodeAt(0) - 65;
+            const isCorrect = selectedIndex === gameState.currentQuestion.correct;
+            
+            // Simpan jawaban player
+            gameState.playerAnswers.push({
+                questionIndex: gameState.currentQuestionIndex,
+                playerAnswer: selectedIndex,
+                correctAnswer: gameState.currentQuestion.correct,
+                isCorrect: isCorrect,
+                question: gameState.currentQuestion.question,
+                options: gameState.currentQuestion.options
+            });
+            
+            // Tampilkan jawaban yang benar dan salah
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => {
+                const optionIndex = parseInt(option.dataset.index);
+                if (optionIndex === gameState.currentQuestion.correct) {
+                    option.classList.add('correct');
+                } else if (optionIndex === selectedIndex && !isCorrect) {
+                    option.classList.add('incorrect');
+                }
+                option.style.pointerEvents = 'none'; // Nonaktifkan klik setelah submit
+            });
+            
+            if (isCorrect) {
+                gameState.score += 100;
+                gameState.correctAnswers++;
+                showFeedback('Benar! +100 Poin. ' + gameState.currentQuestion.explanation, 'correct');
+                
+                // Damage enemy
+                gameState.enemyHealth -= 10;
+                const enemyHealthElement = document.getElementById('enemy-health');
+                if (enemyHealthElement) {
+                    enemyHealthElement.style.width = gameState.enemyHealth + '%';
+                }
+                
+                // Cek jika musuh mati
+                if (gameState.enemyHealth <= 0) {
+                    const enemyIconElement = document.getElementById('enemy-icon');
+                    if (enemyIconElement) {
+                        enemyIconElement.classList.add('enemy-defeated');
+                    }
+                }
+            } else {
+                gameState.lives--;
+                showFeedback('Salah! Jawaban benar: ' + 
+                    String.fromCharCode(65 + gameState.currentQuestion.correct) + '. ' + 
+                    gameState.currentQuestion.explanation, 'incorrect');
+                
+                // Damage player
+                const playerHealthElement = document.getElementById('player-health');
+                if (playerHealthElement) {
+                    playerHealthElement.style.width = `${(gameState.lives / 3) * 100}%`;
+                }
+            }
+            
+            gameState.questionsAnswered++;
+            updateGameStats();
+            
+            setTimeout(() => {
+                if (gameState.lives > 0 && gameState.questionsAnswered < 10) {
+                    loadQuestion();
+                } else {
+                    endBattle();
+                }
+            }, 3000);
+        }
+
+        function useHint() {
+            if (gameState.character === 'explorer') {
+                const correctOption = String.fromCharCode(65 + gameState.currentQuestion.correct);
+                alert(`Petunjuk: Jawaban yang benar adalah opsi ${correctOption}`);
+            } else {
+                alert('Karakter Anda tidak memiliki petunjuk! Pilih karakter Penjelajah untuk fitur ini.');
+            }
+        }
+
+        function usePowerup(powerupId) {
+            const powerup = document.getElementById(powerupId);
+            
+            switch(powerupId) {
+                case 'powerup-time':
+                    if (gameState.powerups.timeFreeze > 0) {
+                        gameState.timeLeft += 10;
+                        gameState.powerups.timeFreeze--;
+                        const timeCountElement = document.getElementById('time-count');
+                        if (timeCountElement) {
+                            timeCountElement.textContent = gameState.powerups.timeFreeze;
+                        }
+                        alert('Waktu dibekukan! +10 detik');
+                        if (gameState.powerups.timeFreeze === 0) {
+                            powerup.classList.add('disabled');
+                        }
+                    }
+                    break;
+                case 'powerup-double':
+                    if (gameState.powerups.doublePoints > 0) {
+                        gameState.score += 200;
+                        gameState.powerups.doublePoints--;
+                        const doubleCountElement = document.getElementById('double-count');
+                        if (doubleCountElement) {
+                            doubleCountElement.textContent = gameState.powerups.doublePoints;
+                        }
+                        alert('Poin ganda diaktifkan! +200 Poin bonus');
+                        updateGameStats();
+                        if (gameState.powerups.doublePoints === 0) {
+                            powerup.classList.add('disabled');
+                        }
+                    }
+                    break;
+                case 'powerup-skip':
+                    if (gameState.powerups.skipQuestion > 0) {
+                        gameState.powerups.skipQuestion--;
+                        const skipCountElement = document.getElementById('skip-count');
+                        if (skipCountElement) {
+                            skipCountElement.textContent = gameState.powerups.skipQuestion;
+                        }
+                        alert('Soal dilewati!');
+                        if (gameState.powerups.skipQuestion === 0) {
+                            powerup.classList.add('disabled');
+                        }
+                        loadQuestion();
+                    }
+                    break;
+            }
+        }
+
+        function fleeBattle() {
+            if (confirm('Yakin ingin kabur dari pertempuran? Skor akan disimpan.')) {
+                clearInterval(gameState.timer);
+                endBattle();
+            }
+        }
+
+        function startBattle() {
+            showPage('battle-quiz');
+            
+            // Set enemy based on era
+            const eraEnemies = gameData.eras[gameState.era].enemies;
+            const randomEnemy = eraEnemies[Math.floor(Math.random() * eraEnemies.length)];
+            gameState.currentEnemy = randomEnemy;
+            
+            const enemyNameElement = document.getElementById('enemy-name');
+            if (enemyNameElement) {
+                enemyNameElement.textContent = randomEnemy;
+            }
+            
+            const playerIconElement = document.getElementById('player-icon');
+            if (playerIconElement) {
+                playerIconElement.textContent = 
+                    gameState.character === 'historian' ? '👨‍🏫' : 
+                    gameState.character === 'explorer' ? '🧭' : '🎓';
+            }
+            
+            // Reset battle state
+            gameState.questionsAnswered = 0;
+            gameState.correctAnswers = 0;
+            gameState.playerAnswers = [];
+            gameState.enemyHealth = 100;
+            gameState.startTime = new Date();
+            
+            loadQuestion();
+        }
+
+        function endBattle() {
+            showPage('results');
+            
+            // Hitung nilai
+            const percentage = (gameState.correctAnswers / 10) * 100;
+            let grade, gradeText;
+            
+            if (percentage >= 90) {
+                grade = 'A';
+                gradeText = 'LUAR BIASA!';
+            } else if (percentage >= 80) {
+                grade = 'B';
+                gradeText = 'BAIK SEKALI!';
+            } else if (percentage >= 70) {
+                grade = 'C';
+                gradeText = 'BAIK!';
+            } else if (percentage >= 60) {
+                grade = 'D';
+                gradeText = 'CUKUP';
+            } else {
+                grade = 'E';
+                gradeText = 'PERLU BELAJAR LAGI';
+            }
+            
+            // Tampilkan hasil
+            const finalScoreElement = document.getElementById('final-score');
+            const finalGradeElement = document.getElementById('final-grade');
+            const correctAnswersElement = document.getElementById('correct-answers');
+            const totalScoreElement = document.getElementById('total-score');
+            const timeTakenElement = document.getElementById('time-taken');
+            const playerRankElement = document.getElementById('player-rank');
+            
+            if (finalScoreElement) finalScoreElement.textContent = gameState.score;
+            if (finalGradeElement) finalGradeElement.textContent = `NILAI: ${grade} - ${gradeText}`;
+            if (correctAnswersElement) correctAnswersElement.textContent = `${gameState.correctAnswers}/10`;
+            if (totalScoreElement) totalScoreElement.textContent = gameState.score;
+            
+            // Hitung waktu
+            const endTime = new Date();
+            const timeDiff = Math.floor((endTime - gameState.startTime) / 1000);
+            const minutes = Math.floor(timeDiff / 60);
+            const seconds = timeDiff % 60;
+            if (timeTakenElement) {
+                timeTakenElement.textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }
+            
+            // Tentukan ranking
+            const rank = gameState.score >= 800 ? 'S' : 
+                        gameState.score >= 600 ? 'A' : 
+                        gameState.score >= 400 ? 'B' : 
+                        gameState.score >= 200 ? 'C' : 'D';
+            if (playerRankElement) {
+                playerRankElement.textContent = rank;
+            }
+            
+            // Tampilkan koreksi jawaban
+            showAnswerCorrection();
+            
+            // Tampilkan victory message jika menang
+            const victoryMessageElement = document.getElementById('victory-message');
+            if (victoryMessageElement && gameState.correctAnswers === 10) {
+                victoryMessageElement.style.display = 'block';
+            }
+        }
+
+        function showAnswerCorrection() {
+            const correctionContainer = document.getElementById('answers-correction');
+            if (!correctionContainer) return;
+            
+            correctionContainer.innerHTML = '';
+            
+            gameState.playerAnswers.forEach((answer, index) => {
+                const correctionItem = document.createElement('div');
+                correctionItem.className = `correction-item ${answer.isCorrect ? 'correct' : 'incorrect'}`;
+                
+                const questionData = gameData.questions[gameState.era][answer.questionIndex];
+                const playerAnswerText = answer.playerAnswer !== null ? 
+                    `${String.fromCharCode(65 + answer.playerAnswer)}. ${questionData.options[answer.playerAnswer]}` : 
+                    'Tidak dijawab';
+                const correctAnswerText = `${String.fromCharCode(65 + answer.correctAnswer)}. ${questionData.options[answer.correctAnswer]}`;
+                
+                correctionItem.innerHTML = `
+                    <div class="question-number">Soal ${index + 1}</div>
+                    <div><strong>${questionData.question}</strong></div>
+                    <div>Jawaban Anda: ${playerAnswerText}</div>
+                    <div>Jawaban Benar: ${correctAnswerText}</div>
+                    <div><em>${questionData.explanation}</em></div>
+                `;
+                
+                correctionContainer.appendChild(correctionItem);
+            });
+        }
+
+        function resetGame() {
+            gameState.score = 0;
+            gameState.lives = 3;
+            gameState.level = 1;
+            gameState.powerups = {
+                timeFreeze: 3,
+                doublePoints: 2,
+                skipQuestion: 1
+            };
+            gameState.playerAnswers = [];
+            
+            const currentScoreElement = document.getElementById('current-score');
+            const currentLivesElement = document.getElementById('current-lives');
+            const currentLevelElement = document.getElementById('current-level');
+            
+            if (currentScoreElement) currentScoreElement.textContent = '0';
+            if (currentLivesElement) currentLivesElement.textContent = '3';
+            if (currentLevelElement) currentLevelElement.textContent = '1';
+            
+            // Reset powerup counts
+            const timeCountElement = document.getElementById('time-count');
+            const doubleCountElement = document.getElementById('double-count');
+            const skipCountElement = document.getElementById('skip-count');
+            
+            if (timeCountElement) timeCountElement.textContent = '3';
+            if (doubleCountElement) doubleCountElement.textContent = '2';
+            if (skipCountElement) skipCountElement.textContent = '1';
+            
+            // Enable powerups
+            document.querySelectorAll('.powerup').forEach(powerup => {
+                powerup.classList.remove('disabled');
+            });
+            
+            // Reset enemy health
+            const enemyHealthElement = document.getElementById('enemy-health');
+            if (enemyHealthElement) {
+                enemyHealthElement.style.width = '100%';
+            }
+            
+            const enemyIconElement = document.getElementById('enemy-icon');
+            if (enemyIconElement) {
+                enemyIconElement.classList.remove('enemy-defeated');
+            }
+            
+            // Reset lives display
+            updateLivesDisplay();
+            
+            // Sembunyikan victory message
+            const victoryMessageElement = document.getElementById('victory-message');
+            if (victoryMessageElement) {
+                victoryMessageElement.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
